@@ -99,9 +99,6 @@ Console matches. A new permission, foreground service or data type is a Console 
 
 ## After the closed test
 
-- [ ] **Turn on the weekly CI run once the app is live on Play.** Add
-      `schedule: - cron: '47 1 * * 0'` under `on:` in `.github/workflows/ci.yml`. Until then
-      edge-to-edge runs only from the Run workflow button.
 - [ ] **The production-access application is in, with its answers recorded verbatim** in
       [`play-app-content.md`](play-app-content.md). Until it is granted the production track does not
       exist. The app this template was extracted from waited one day; that is one datapoint, not a
@@ -115,6 +112,16 @@ Console matches. A new permission, foreground service or data type is a Console 
       ([`RELEASING.md`](RELEASING.md)), or a deliberate decision to stay on 0.x. In order: production
       access granted, *then* that version's release notes in every locale on an ordinary branch (never
       on release-please's own, which it force-pushes), *then* the AAB and the listing go up together.
+- [ ] **Turn on the weekly CI run once the app is live on Play.** Add under `on:` in
+      `.github/workflows/ci.yml`:
+
+      ```yaml
+      schedule:
+        - cron: '47 1 * * 0'
+      ```
+
+      Until then edge-to-edge runs only from the Run workflow button. GitHub's schedule is
+      best-effort: a week with no run is not a green week.
 
 ## Standing checks that never close
 
